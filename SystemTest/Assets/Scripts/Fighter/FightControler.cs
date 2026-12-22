@@ -22,6 +22,7 @@ public class FightControler : MonoBehaviour
     public GameObject Timer;
     public GameObject Controlers;
     public GameObject Confetti;
+    public GameObject GameOver;
 
     public TextMeshProUGUI _ScoreBoard;
     public float DifMultiplyer;
@@ -43,6 +44,18 @@ public class FightControler : MonoBehaviour
         }
     }
 
+    public void RoundLimit()
+    {
+        if(_Player.OverAllHealth/LifeTraker.Instance.PlayerKO>_Enemy.OverAllHealth/LifeTraker.Instance.EnemyKO)
+            LifeTraker.Instance.IsEnemy = true;
+        Debug.Log(_Player.OverAllHealth / LifeTraker.Instance.PlayerKO);
+        Debug.Log(_Enemy.OverAllHealth / LifeTraker.Instance.EnemyKO);
+        DeActivateControlers();
+        UI_Enter.Play("Exit");
+        GameOver.SetActive(true);
+        StageCam.Instance.GoToEndgameCam();
+    }
+
     public void IADefender(CompositeFighter attacker)
     {
         if (attacker == _Player)
@@ -53,12 +66,10 @@ public class FightControler : MonoBehaviour
         if (loser != _Enemy)
         {
             LifeTraker.Instance.IsEnemy = false;
-            LifeTraker.Instance.PlayerKO++;
         }
         else
         {
             LifeTraker.Instance.IsEnemy = true;
-            LifeTraker.Instance.EnemyKO++;
         }
 
         LifeTraker.Instance.pOverHealt = _Player.OverAllHealth;
@@ -200,13 +211,13 @@ public class FightControler : MonoBehaviour
     {
         CurrentScore += score * DifMultiplyer;
         _ScoreBoard.text = ("Score: "+ CurrentScore.ToString());
-        LifeTraker.Instance.RunScore += score * DifMultiplyer;
+        LifeTraker.Instance.FightScore += score * DifMultiplyer;
     }
     public void SubstractScore(float score)
     {
         CurrentScore -= score;
         _ScoreBoard.text = ("Score: " + CurrentScore.ToString());
-        LifeTraker.Instance.RunScore -= score;
+        LifeTraker.Instance.FightScore -= score;
     }
     
     public IEnumerator ConfettiOpen()

@@ -325,12 +325,14 @@ public class DDManager : MonoBehaviour
             {
                 Player._gameOver = true;
                 LifeTraker.Instance.pOverHealt = (LifeTraker.Instance.MaxHealt * (LifeTraker.Instance.PartCount / 5));
+                LifeTraker.Instance.PlayerKO++;
                 Player.GetUp();
             }
             if (LifeTraker.Instance.IsEnemy)
             {
                 Enemy._gameOver = true;
                 LifeTraker.Instance.eOverHealt = (LifeTraker.Instance.eMaxHealt * (LifeTraker.Instance.ePartCount / 5));
+                LifeTraker.Instance.EnemyKO++;
                 Enemy.GetUp();
             }
             StopGame();

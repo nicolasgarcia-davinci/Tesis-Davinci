@@ -8,7 +8,8 @@ public class Winner : MonoBehaviour
     public GameObject Win;
     public GameObject Lose;
 
-    public TextMeshProUGUI _score;
+    public TextMeshProUGUI _FightScore;
+    public TextMeshProUGUI _TotalScore;
 
     [Header("Part Collection")]
     public Part[] RarmCollection;
@@ -51,6 +52,10 @@ public class Winner : MonoBehaviour
             Chest.FullColor(ColorCordination.Instance.Chestcolor1, ColorCordination.Instance.Chestcolor2);
 
             Win.SetActive(true);
+            _FightScore.text = ("Fight Score:" + LifeTraker.Instance.FightScore.ToString());
+            LifeTraker.Instance.RunScore += LifeTraker.Instance.FightScore;
+            LifeTraker.Instance.FightScore = 0;
+            _TotalScore.text = ("Run Score:" + LifeTraker.Instance.RunScore.ToString());
             return;
         }
         if (!LifeTraker.Instance.IsEnemy)
@@ -63,6 +68,5 @@ public class Winner : MonoBehaviour
 
             Lose.SetActive(true);
         }
-        _score.text = ("Run Score:" +LifeTraker.Instance.RunScore.ToString());
     }
 }

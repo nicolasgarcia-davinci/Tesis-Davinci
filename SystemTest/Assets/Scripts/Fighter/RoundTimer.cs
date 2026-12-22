@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class RoundTimer : MonoBehaviour
@@ -50,6 +51,9 @@ public class RoundTimer : MonoBehaviour
         if (_timer == 0)
         {
             Stop();
+            if (LifeTraker.Instance.RundCounter == 3)
+                FightControler.Instance.RoundLimit();
+            else
             FightControler.Instance.ExitStage();
         }
         yield return new WaitForSeconds(1);

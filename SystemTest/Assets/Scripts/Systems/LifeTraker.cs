@@ -60,6 +60,7 @@ public class LifeTraker : MonoBehaviour
     public bool HasUnlockClaw;
     public bool HasUnlockDrill;
     public float RunScore;
+    public float FightScore;
 
     private void Awake()
     {
@@ -103,7 +104,7 @@ public class LifeTraker : MonoBehaviour
     public void Reset()
     {
         RundCounter = 1;
-        PlayerKO=0;
-        EnemyKO=0;
+        PlayerKO=1;
+        EnemyKO=1;
     }
 }

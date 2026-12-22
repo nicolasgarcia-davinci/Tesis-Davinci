@@ -3456,9 +3456,17 @@ PrefabInstance:
       value: Timer
       objectReference: {fileID: 0}
     - target: {fileID: 8982789004951899067, guid: b26f756aa4c32f94a983eb6f8c2c5102, type: 3}
+      propertyPath: _timer
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8982789004951899067, guid: b26f756aa4c32f94a983eb6f8c2c5102, type: 3}
       propertyPath: _counter
       value: 
       objectReference: {fileID: 655023476}
+    - target: {fileID: 8982789004951899067, guid: b26f756aa4c32f94a983eb6f8c2c5102, type: 3}
+      propertyPath: _RoundTime
+      value: 30
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3546,6 +3554,7 @@ MonoBehaviour:
   Timer: {fileID: 1899154739}
   Controlers: {fileID: 1683131522}
   Confetti: {fileID: 0}
+  GameOver: {fileID: 376020476}
   _ScoreBoard: {fileID: 1284794847}
   DifMultiplyer: 1
   CurrentScore: 0
@@ -3744,7 +3753,7 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 22.774216, y: 314.23883, z: 0}
 --- !u!114 &8742385828395404167
 MonoBehaviour:
   m_ObjectHideFlags: 0
