@@ -217,7 +217,6 @@ public void Highlight()
     }
     public void SelectUp()
     {
-        print("up");
         SIndex++;
         if (SIndex > Parts.Length - 1) SIndex = 0; 
         
@@ -230,7 +229,6 @@ public void Highlight()
     }
     public void SelectDown()
     {
-        print("down");
         SIndex--;
         if (SIndex < 0) SIndex = Parts.Length - 1;
 

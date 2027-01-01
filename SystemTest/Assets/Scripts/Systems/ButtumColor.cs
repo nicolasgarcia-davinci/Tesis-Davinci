@@ -18,7 +18,8 @@ public class ButtumColor : ButtomAction
     public PartsToPaint partsToPaint;
     public void Awake()
     {
-        colorCatalog.color = color;
+        if(colorCatalog!=null) colorCatalog.color = color;
+
         if (ReqScore > LifeTraker.Instance.RunScore)
         {
             candado.SetActive(true);
@@ -29,26 +30,21 @@ public class ButtumColor : ButtomAction
     public override void Start()
     {
         if (_label != null) _label.text = ReqScore.ToString();
+        if (ReqScore == -1) _label.text = "Back";
     }
     public override void Select()
     {
         base.Select();
         if(_thisType == ButtomType.Color1)
         {
-            ColorCordination.Instance.Rightcolor1 = color;
-            ColorCordination.Instance.Leftcolor1 = color;
-            ColorCordination.Instance.Headcolor1 = color;
-            ColorCordination.Instance.Legscolor1 = color;
-            ColorCordination.Instance.Chestcolor1 = color;
-            partsToPaint.PaintThem();
+            partsToPaint.PaintColor1(color);
         }
         if (_thisType == ButtomType.Color2)
         {
-            ColorCordination.Instance.Rightcolor2 = color;
-            ColorCordination.Instance.Leftcolor2 = color;
-            ColorCordination.Instance.Headcolor2 = color;
-            ColorCordination.Instance.Legscolor2 = color;
-            ColorCordination.Instance.Chestcolor2 = color;
+            partsToPaint.PaintColor2(color);
+        }
+        if (_thisType == ButtomType.ColorBack)
+        {
             partsToPaint.PaintThem();
         }
     }
@@ -64,6 +60,22 @@ public class ButtumColor : ButtomAction
     public IEnumerator SetColor()
     {
         _pulsControl.SetTrigger("Click");
+        if (_thisType == ButtomType.Color1)
+        {
+            ColorCordination.Instance.Rightcolor1 = color;
+            ColorCordination.Instance.Leftcolor1 = color;
+            ColorCordination.Instance.Headcolor1 = color;
+            ColorCordination.Instance.Legscolor1 = color;
+            ColorCordination.Instance.Chestcolor1 = color;
+        }
+        if (_thisType == ButtomType.Color2)
+        {
+            ColorCordination.Instance.Rightcolor2 = color;
+            ColorCordination.Instance.Leftcolor2 = color;
+            ColorCordination.Instance.Headcolor2 = color;
+            ColorCordination.Instance.Legscolor2 = color;
+            ColorCordination.Instance.Chestcolor2 = color;
+        }
 
         yield return new WaitForSeconds(activationdelay);
 

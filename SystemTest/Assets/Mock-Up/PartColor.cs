@@ -62,67 +62,87 @@ public class PartColor : MonoBehaviour
     {
         _pulsControl.SetBool("Selected", true);
         _isSelected = true;
+
         if (_thisType == PainterOption.Color1)
         {
             if (IsRArm)
             {
-                ColorCordination.Instance.Rightcolor1 = color;
-                RArmToPaint.SetColor();
+                RArmToPaint.SetColor1(color);
             }
 
             if (IsLArm)
             {
-                ColorCordination.Instance.Leftcolor1 = color;
-                LArmToPaint.SetColor();
+                LArmToPaint.SetColor1(color);
             }
             
             if (IsLeg)
             {
-                ColorCordination.Instance.Legscolor1 = color;
-                LegToPaint.SetColor();
+                LegToPaint.SetColor1(color);
             }
             
             if (IsHead)
             {
-                ColorCordination.Instance.Headcolor1 = color;
-                HeadToPaint.SetColor();
+                HeadToPaint.SetColor1(color);
             } 
 
             if (IsChest)
             {
-                ColorCordination.Instance.Chestcolor1 = color;
-                ChestToPaint.SetColor();
+                ChestToPaint.SetColor1(color);
             }
         }
+
         if (_thisType == PainterOption.Color2)
         {
             if (IsRArm)
             {
-                ColorCordination.Instance.Rightcolor2 = color;
+                RArmToPaint.SetColor2(color);
+            }
+
+            if (IsLArm)
+            {
+                LArmToPaint.SetColor2(color);
+            }
+
+            if (IsLeg)
+            {
+                LegToPaint.SetColor2(color);
+            }
+
+            if (IsHead)
+            {
+                HeadToPaint.SetColor2(color);
+            }
+
+            if (IsChest)
+            {
+                ChestToPaint.SetColor2(color);
+            }
+        }
+        
+        if (_thisType == PainterOption.Back || _thisType == PainterOption.Pass || _thisType == PainterOption.End)
+        {
+            if (IsRArm)
+            {
                 RArmToPaint.SetColor();
             }
 
             if (IsLArm)
             {
-                ColorCordination.Instance.Leftcolor2 = color;
                 LArmToPaint.SetColor();
             }
 
             if (IsLeg)
             {
-                ColorCordination.Instance.Legscolor2 = color;
                 LegToPaint.SetColor();
             }
 
             if (IsHead)
             {
-                ColorCordination.Instance.Headcolor2 = color;
                 HeadToPaint.SetColor();
             }
 
             if (IsChest)
             {
-                ColorCordination.Instance.Chestcolor2 = color;
                 ChestToPaint.SetColor();
             }
         }
@@ -154,11 +174,60 @@ public class PartColor : MonoBehaviour
 
         if (_thisType == PainterOption.Color1)
         {
+            if (IsRArm)
+            {
+                ColorCordination.Instance.Rightcolor1 =color;
+            }
+
+            if (IsLArm)
+            {
+                ColorCordination.Instance.Leftcolor1 = color;
+            }
+
+            if (IsLeg)
+            {
+                ColorCordination.Instance.Legscolor1 = color;
+            }
+
+            if (IsHead)
+            {
+                ColorCordination.Instance.Headcolor1 = color;
+            }
+
+            if (IsChest)
+            {
+                ColorCordination.Instance.Chestcolor1 = color;
+            }
+
             _Activated = false;
             painter.nextColumn();
         }
         if (_thisType == PainterOption.Color2)
         {
+            if (IsRArm)
+            {
+                ColorCordination.Instance.Rightcolor2 = color;
+            }
+
+            if (IsLArm)
+            {
+                ColorCordination.Instance.Leftcolor2 = color;
+            }
+
+            if (IsLeg)
+            {
+                ColorCordination.Instance.Legscolor2 = color;
+            }
+
+            if (IsHead)
+            {
+                ColorCordination.Instance.Headcolor2 = color;
+            }
+
+            if (IsChest)
+            {
+                ColorCordination.Instance.Chestcolor2 = color;
+            }
             selector.IsOn = true;
             _Activated = false;
             controls.IsColoring = false;

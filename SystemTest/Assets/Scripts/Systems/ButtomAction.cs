@@ -111,15 +111,18 @@ public class ButtomAction : MonoBehaviour
             LifeTraker.Instance.RunScore = 200;
             if (newDif==3 && !LifeTraker.Instance.HasUnlockDrill) LifeTraker.Instance.UnlockDrill=true;
             if (newDif==4 && !LifeTraker.Instance.HasUnlockClaw) LifeTraker.Instance.UnlockClaw=true;
-                LoadManager.Instance.Garage();
+            LoadManager.Instance.Garage();
         }
 
         if (_thisType == ButtomType.NextLvl) LoadManager.Instance.LoadEnter();
 
         if (_thisType == ButtomType.Play)
         {
-            _MenuConsole.SetExit();
+            Debug.Log("Enter Level Select");
+            TheSpliter.gameObject.SetActive(true);
+            //TheSpliter.Spliting();
             TheSpliter.SplitIt();
+            _MenuConsole.SetExit();
         } 
 
         if (_thisType==ButtomType.Asambley)
@@ -154,5 +157,5 @@ public class ButtomAction : MonoBehaviour
 }
 public enum ButtomType
 {
-    NavButtom, LoadStage, LoadMenu, Color1, Color2, Quit, Return, Continue, NextLvl, Resume, MVolume, EVolume, SVolume, Play, Asambley
+    NavButtom, LoadStage, LoadMenu, Color1, Color2, ColorBack, Quit, Return, Continue, NextLvl, Resume, MVolume, EVolume, SVolume, Play, Asambley
 }

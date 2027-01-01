@@ -34,14 +34,14 @@ public class LoadManager : MonoBehaviour
     {
         LifeTraker.Instance.ResetTimer = true;
         LifeTraker.Instance.Reset();
-        SceneManager.LoadSceneAsync(6);
+        SceneManager.LoadSceneAsync(5);
     }
 
     public void LoadBoss()
     {
         LifeTraker.Instance.ResetTimer = true;
         LifeTraker.Instance.Reset();
-        SceneManager.LoadSceneAsync(7);
+        SceneManager.LoadSceneAsync(6);
     }
     public void LoadMenu()
     {
@@ -90,9 +90,9 @@ public class LoadManager : MonoBehaviour
 
     public void Garage()
     {
-        SceneManager.LoadSceneAsync(5);
+        SceneManager.LoadSceneAsync(4);
     }
 
     public void ENDGAME()
-    { SceneManager.LoadSceneAsync(4);}
+    { SceneManager.LoadSceneAsync(3);}
 }

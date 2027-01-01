@@ -58,7 +58,6 @@ public class ConsoleControls : ConsoleMenu
     }
     public void BackToMain()
     {
-        Debug.Log("dada");
         MainConsole.SetActive(true);
     }
 

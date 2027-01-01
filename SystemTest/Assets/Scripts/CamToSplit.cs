@@ -6,6 +6,10 @@ public class CamToSplit : MonoBehaviour
 {
     public Camera MainCam;
     public Camera SplitCam;
+    public Rect MainGarage;
+    public Rect MainSelect;
+    public Rect SplitGarage;
+    public Rect SplitSelect;
     public float Cam2XToSplit;
 
     public float Cam2XToGarage;
@@ -17,24 +21,15 @@ public class CamToSplit : MonoBehaviour
 
 
     public float panDegree;
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 
     public void SplitIt()
     {
+        Debug.Log("Spliting");
         SplitCam.gameObject.SetActive(true);
         //StartCoroutine(Spliting());
-        MainCam.rect = new Rect(-0.5f, 0, 1, 1);
-        MainCam.transform.position= newcampos.position;
-        SplitCam.rect = new Rect(0.5f, 0, 1, 1);
+        MainCam.rect = MainSelect;
+        MainCam.transform.position = newcampos.position;
+        SplitCam.rect = SplitSelect;
         Selector.SetActive(true);
     }
     public IEnumerator Spliting()
@@ -56,12 +51,12 @@ public class CamToSplit : MonoBehaviour
     public void BackToGarage()
     {
         //StartCoroutine(Merge());
-        Selector.SetActive(false);
-        SplitCam.gameObject.SetActive(false);
-        GarageMenu.SetActive(true);
-        MainCam.rect = new Rect(0, 0, 1, 1);
+        MainCam.rect = MainGarage;
         MainCam.transform.position = oldcampos.position;
-        SplitCam.rect = new Rect(1, 0, 1, 1);
+        SplitCam.rect = SplitGarage;
+        GarageMenu.SetActive(true);
+        SplitCam.gameObject.SetActive(false);
+        Selector.SetActive(false);
     }
     public IEnumerator Merge()
     {
